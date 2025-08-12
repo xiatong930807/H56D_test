@@ -1,0 +1,228 @@
+# test version
+test_module: J6E_SBT
+test_version: 2025-05-22
+report_name: ''
+# 
+relay_com: COM10
+serial_com_mcu: COM20
+kl15_reset_times: 1000
+kl30_reset_times: 1000
+ota_times: 100
+ota_version: 
+longtime_run_hours: 12
+test_ps_launch_times: 1
+
+# 行车
+# 空载cpu阈值 & 满载cpu阈值
+# cpu为6个核的百分比值
+em_max_pull_up_times: 4
+processes:
+  - name: mcu_proxy
+    command: /bin/mcu_proxy
+    cpu_threshold: 1.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/mcu_proxy
+    launch_sh: /app/phigent/psd-release/mcu_proxy/launch/launch_mcu_proxy.sh
+
+  - name: em-daemon
+    command: /bin/em-daemon
+    cpu_threshold: 0.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/em-daemon
+    launch_sh: /app/phigent/psd-release/em-daemon/launch/launch_em_daemon.sh
+
+  - name: sm-daemon
+    command: /bin/sm-daemon
+    cpu_threshold: 0.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/sm_daemon
+    launch_sh: /app/phigent/psd-release/sm-daemon/launch/launch_sm_daemon.sh
+
+  - name: pg_phimonitor
+    command: /bin/pg_phimonitor
+    cpu_threshold: 20
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/monitor
+    launch_sh: /app/phigent/psd-release/phimonitor/launch/launch_phimonitor_master.sh
+
+  - name: pg_outpost_node
+    command: /bin/pg_outpost_node
+    cpu_threshold: 4.0
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/outpost
+    launch_sh: /app/phigent/psd-release/outpost/launch/launch_outpost.sh
+
+  - name: pg_perception_n
+    command: /bin/pg_perception_n
+    cpu_threshold: 20
+    mem_threshold: 2
+    log_path: 
+    launch_sh: /app/phigent/psd-release/perception/launch/launch_perception.sh
+
+  - name: diagnostic-server
+    command: /bin/diagnostic-server
+    cpu_threshold: 1.0
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/diag_server
+    launch_sh: /app/phigent/psd-release/diagnostic_server/launch/launch_diag-server.sh
+
+  - name: sensor_center_cam
+    command: /sensor_center_cam//bin/sensor_center
+    cpu_threshold: 2.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/sensor_center_cam
+    launch_sh: /app/phigent/psd-release/sensor_center_cam/launch/launch_camera.sh
+
+  - name: sensor_center_radar
+    command: /sensor_center_radar//bin/sensor_center
+    cpu_threshold: 0.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/sensor_center_radar
+    launch_sh: /app/phigent/psd-release/sensor_center_radar/launch/launch_radar.sh
+    
+
+  - name: hmi_adapter
+    command: config/hmi_adapter.dag
+    cpu_threshold: 3.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/hmiproxy
+    launch_sh: /app/phigent/psd-release/hmi_proxy/launch/launch_hmi_proxy.sh
+
+  - name: param_manager
+    command: config/param_manager.dag
+    cpu_threshold: 0.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/parameter_manager/launch/launch_param_manager.sh
+
+  - name: calibration_app
+    command: config/calibration_app.dag
+    cpu_threshold: 1.0
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/calibration_app/launch/launch_calibapp.sh
+
+  - name: safe_function
+    command: config/safe_function.dag
+    cpu_threshold: 1.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/safefunc/launch/launch_safe_function.sh
+
+  - name: odcd
+    command: config/odcd.dag
+    cpu_threshold: 2.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/odc_detection/launch/launch_odc_detection.sh
+
+  - name: control
+    command: config/control.dag
+    cpu_threshold: 2.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/control/launch/launch_control.sh
+
+  - name: fsfusion
+    command: config/fsfusion.dag
+    cpu_threshold: 1.217
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/parking_freespace_fusion/launch/launch_fsfusion.sh
+
+  - name: fusion
+    command: config/fusion.dag
+    cpu_threshold: 6
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/fusion/launch/launch_fusion.sh
+
+  - name: parking_static_fusion
+    command: config/parking_static_fusion.dag
+    cpu_threshold: 0.963
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/parking_static_fusion/launch/launch_parking_static_fusion.sh
+
+  - name: parking_slam
+    command: config/parking_slam.dag
+    cpu_threshold: 2.239
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/parking_slam/launch/launch_parking_slam_j6.sh
+
+  - name: scenerecovery
+    command: config/scenerecovery.dag
+    cpu_threshold: 6.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/scene_recovery/launch/launch_scene_recovery.sh
+
+  - name: ehr
+    command: config/ehr.dag
+    cpu_threshold: 6.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/
+    launch_sh: /app/phigent/psd-release/maploc/launch/launch_maploc.sh
+
+  - name: parking_planning
+    command: config/parking_planning.dag
+    cpu_threshold: 1.5
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/parking_planning
+    launch_sh: /app/phigent/psd-release/parking_planning_pnc/launch/launch_parking_planning.sh
+
+  - name: prediction
+    command: config/prediction.dag
+    cpu_threshold: 30
+    mem_threshold: 2
+    log_path: /log/phigent/app/rotating_log/prediction
+    launch_sh: /app/phigent/psd-release/pp_node/launch/launch_pp_node.sh
+
+
+# log path
+temp_logs:
+  - name: MP4
+    path: /sys/class/thermal/thermal_zone0/temp
+    temp_threshold: 120
+  - name: MP2
+    path: /sys/class/thermal/thermal_zone1/temp
+    temp_threshold: 120
+  - name: MCU_BPU_1
+    path: /sys/class/thermal/thermal_zone2/temp
+    temp_threshold: 120
+  - name: MCU_BPU_2
+    path: /sys/class/thermal/thermal_zone3/temp
+    temp_threshold: 120
+  - name: MP2_BPU
+    path: /sys/class/thermal/thermal_zone4/temp
+    temp_threshold: 120
+
+
+
+
+
+# canoe cfg
+canoe_path:      D:\project\aeb_canoe_project
+canoe_cfg:       D:\project\aeb_canoe_project\Configuration1_yipeng_14.cfg
+canoe_cfg_inf:   D:\project\aeb_canoe_project\Configuration1_yipeng_14_inf.cfg
+canoe_cfg_per:   D:\project\aeb_canoe_project\Configuration1_yipeng_14_perception.cfg
+
+ASAP2Update_exe: C:\Program Files\Vector CANoe 16\ASAP2Updater\Exec\
+ASAP2Update_ini: D:\project\aeb_canoe_project\xcp_ini.INI
+a2l_file:        D:\project\aeb_canoe_project\AEB_A2L
+out_a2l_file:    D:\project\aeb_canoe_project\canoe.A2L
+ASAP2Update_log: ASAP2Update_log.txt
+
+canape_path:     D:\project\Soc_XCP\
+canape_cna:      D:\project\Soc_XCP\Soc_XCP.cna
+canape_a2l:      D:\project\Soc_XCP\CPP_Demo.a2l
+
+
+
+# 以太网卡 True:1000M, False:100M
+Gigabit: True
+ssh_config: interface\ssh_config.json
+zlg_dll: tools\can_zlg\zlgcan.dll
+
+
